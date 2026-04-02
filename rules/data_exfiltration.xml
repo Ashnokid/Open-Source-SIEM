@@ -1,0 +1,38 @@
+<group name="windows, data_exfiltration,">
+
+  <!-- Detect Mass Archiving tools (Rar, 7z) -->
+  <rule id="100007" level="10">
+    <if_sid>61603</if_sid>
+    <field name="win.system.eventID">1</field>
+    <field name="win.eventdata.image">\\rar\.exe|\\7z\.exe|\\tar\.exe</field>
+    <field name="win.eventdata.commandLine">a | a -r| -c </field>
+    <description>Data Exfiltration: Mass archiving tool execution detected.</description>
+    <mitre>
+      <id>T1560.001</id>
+    </mitre>
+  </rule>
+
+  <!-- Detect Rclone or similar cloud sync tools -->
+  <rule id="100008" level="12">
+    <if_sid>61603</if_sid>
+    <field name="win.system.eventID">1</field>
+    <field name="win.eventdata.originalFileName">rclone.exe|megasync.exe</field>
+    <description>Data Exfiltration: Execution of an unauthorized cloud synchronization tool detected.</description>
+    <mitre>
+      <id>T1567.002</id>
+    </mitre>
+  </rule>
+
+  <!-- Detect Suspicious BITS Transfer -->
+  <rule id="100009" level="10">
+    <if_sid>61603</if_sid>
+    <field name="win.system.eventID">1</field>
+    <field name="win.eventdata.image">\\bitsadmin\.exe</field>
+    <field name="win.eventdata.commandLine">/transfer</field>
+    <description>Data Exfiltration: Suspicious BITS transfer job initiated.</description>
+    <mitre>
+      <id>T1197</id>
+    </mitre>
+  </rule>
+
+</group>

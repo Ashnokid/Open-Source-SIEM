@@ -1,0 +1,38 @@
+<group name="windows, lateral_movement,">
+
+  <!-- Detect Pass-the-Hash (PtH) Activity -->
+  <rule id="100001" level="12">
+    <if_sid>60106</if_sid> <!-- Windows Logon Success -->
+    <field name="win.system.eventID">4624</field>
+    <field name="win.eventdata.logonType">9</field> <!-- NewCredentials / PtH Logon -->
+    <field name="win.eventdata.authenticationPackageName">Negotiate</field>
+    <description>Lateral Movement: Potential Pass-the-Hash (PtH) detected.</description>
+    <mitre>
+      <id>T1550.002</id>
+    </mitre>
+  </rule>
+
+  <!-- Detect PsExec Usage -->
+  <rule id="100002" level="10">
+    <if_sid>60103</if_sid> <!-- Service Installed -->
+    <field name="win.system.eventID">7045</field>
+    <field name="win.eventdata.serviceName">PSEXESVC</field>
+    <description>Lateral Movement: PsExec service execution detected.</description>
+    <mitre>
+      <id>T1569.002</id>
+    </mitre>
+  </rule>
+
+  <!-- Detect Suspicious Remote WMI Execution -->
+  <rule id="100003" level="10">
+    <if_sid>61603</if_sid> <!-- Sysmon Process Creation -->
+    <field name="win.system.eventID">1</field>
+    <field name="win.eventdata.parentImage">\\WmiPrvSE\.exe</field>
+    <field name="win.eventdata.image">\\cmd\.exe|\\powershell\.exe</field>
+    <description>Lateral Movement: Suspicious command execution via WMI.</description>
+    <mitre>
+      <id>T1047</id>
+    </mitre>
+  </rule>
+
+</group>
